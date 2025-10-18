@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Neptune Text Tools</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Neptune Text Tools</h1>
+        <form method="POST">
+            <label for="user_input">Enter your text:</label>
+            <textarea id="user_input" name="user_input" rows="6" required>{{ user_input }}</textarea>
+
+            <label for="service">Choose a service:</label>
+            <select id="service" name="service" required>
+                <option value="" disabled selected>Select an option</option>
+                <option value="Summarize" {% if selected_option=='Summarize' %}selected{% endif %}>Summarize</option>
+                <option value="Sentiment Analysis" {% if selected_option=='Sentiment Analysis' %}selected{% endif %}>
+                    Sentiment Analysis</option>
+                <option value="Spell Checker" {% if selected_option=='Spell Checker' %}selected{% endif %}>Spell Checker
+                </option>
+                <option value="Name Entity Recognition" {% if selected_option=='Name Entity Recognition' %}selected{%
+                    endif %}>Name Entity Recognition</option>
+            </select>
+
+            <div id="lines_input" style="display: none;">
+                <label for="num_lines">Number of summary lines:</label>
+                <input type="number" id="num_lines" name="num_lines" min="1" value="2">
+            </div>
+
+            <button type="submit">Send</button>
+        </form>
+
+        {% if output %}
+        <div class="output">
+            <h3>Output:</h3>
+            <pre>{{ output }}</pre>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>
